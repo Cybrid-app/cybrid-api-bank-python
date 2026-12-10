@@ -212,5 +212,4 @@ from cybrid_api_bank.model.workflow import Workflow
 from cybrid_api_bank.model.workflow_state import WorkflowState
 from cybrid_api_bank.model.workflow_type import WorkflowType
 from cybrid_api_bank.model.workflow_with_details import WorkflowWithDetails
-from cybrid_api_bank.model.workflow_with_details_all_of import WorkflowWithDetailsAllOf
 from cybrid_api_bank.model.workflows_list import WorkflowsList
