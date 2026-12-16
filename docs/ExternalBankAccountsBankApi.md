@@ -80,6 +80,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
                 payment_rail="EFT",
                 bank_code_type="CPA",
                 account_type="checking",
+                branch_code="branch_code_example",
                 account_designation="NRE",
             ),
         ],
