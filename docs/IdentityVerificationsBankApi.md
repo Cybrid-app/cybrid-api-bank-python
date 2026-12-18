@@ -128,11 +128,21 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         biometrics_verified=True,
         external_bank_account_guid="external_bank_account_guid_example",
     ) # PostIdentityVerification | 
+    idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create Identity Verification
         api_response = api_instance.create_identity_verification(post_identity_verification)
+        pprint(api_response)
+    except cybrid_api_bank.ApiException as e:
+        print("Exception when calling IdentityVerificationsBankApi->create_identity_verification: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create Identity Verification
+        api_response = api_instance.create_identity_verification(post_identity_verification, idempotency_key=idempotency_key)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling IdentityVerificationsBankApi->create_identity_verification: %s\n" % e)
@@ -144,6 +154,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **post_identity_verification** | [**PostIdentityVerification**](PostIdentityVerification.md)|  |
+ **idempotency_key** | **str**| A unique key, such as a UUID, that identifies this request and any retries of it. | [optional]
 
 ### Return type
 
@@ -163,7 +174,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | Identity Verification created |  -  |
+**201** | Identity Verification created |  * Idempotency-Replayed -  <br>  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |

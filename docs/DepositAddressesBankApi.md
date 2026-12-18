@@ -63,11 +63,21 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
             "labels_example",
         ],
     ) # PostDepositAddress | 
+    idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create Deposit Address
         api_response = api_instance.create_deposit_address(post_deposit_address)
+        pprint(api_response)
+    except cybrid_api_bank.ApiException as e:
+        print("Exception when calling DepositAddressesBankApi->create_deposit_address: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create Deposit Address
+        api_response = api_instance.create_deposit_address(post_deposit_address, idempotency_key=idempotency_key)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling DepositAddressesBankApi->create_deposit_address: %s\n" % e)
@@ -79,6 +89,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **post_deposit_address** | [**PostDepositAddress**](PostDepositAddress.md)|  |
+ **idempotency_key** | **str**| A unique key, such as a UUID, that identifies this request and any retries of it. | [optional]
 
 ### Return type
 
@@ -98,7 +109,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | Deposit Address created |  -  |
+**201** | Deposit Address created |  * Idempotency-Replayed -  <br>  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |

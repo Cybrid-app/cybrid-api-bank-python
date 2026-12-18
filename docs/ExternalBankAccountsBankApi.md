@@ -100,11 +100,21 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         ),
         counterparty_email_address="counterparty_email_address_example",
     ) # PostExternalBankAccount | 
+    idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create ExternalBankAccount
         api_response = api_instance.create_external_bank_account(post_external_bank_account)
+        pprint(api_response)
+    except cybrid_api_bank.ApiException as e:
+        print("Exception when calling ExternalBankAccountsBankApi->create_external_bank_account: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create ExternalBankAccount
+        api_response = api_instance.create_external_bank_account(post_external_bank_account, idempotency_key=idempotency_key)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling ExternalBankAccountsBankApi->create_external_bank_account: %s\n" % e)
@@ -116,6 +126,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **post_external_bank_account** | [**PostExternalBankAccount**](PostExternalBankAccount.md)|  |
+ **idempotency_key** | **str**| A unique key, such as a UUID, that identifies this request and any retries of it. | [optional]
 
 ### Return type
 
@@ -135,10 +146,11 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | ExternalBankAccount created |  -  |
+**201** | ExternalBankAccount created |  * Idempotency-Replayed -  <br>  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
+**409** | Conflict |  -  |
 **422** | Unprocessable Content |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

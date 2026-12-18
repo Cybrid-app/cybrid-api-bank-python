@@ -185,11 +185,21 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
             "labels_example",
         ],
     ) # PostTransfer | 
+    idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create Transfer
         api_response = api_instance.create_transfer(post_transfer)
+        pprint(api_response)
+    except cybrid_api_bank.ApiException as e:
+        print("Exception when calling TransfersBankApi->create_transfer: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create Transfer
+        api_response = api_instance.create_transfer(post_transfer, idempotency_key=idempotency_key)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling TransfersBankApi->create_transfer: %s\n" % e)
@@ -201,6 +211,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **post_transfer** | [**PostTransfer**](PostTransfer.md)|  |
+ **idempotency_key** | **str**| A unique key, such as a UUID, that identifies this request and any retries of it. | [optional]
 
 ### Return type
 
@@ -220,7 +231,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | Transfer created |  -  |
+**201** | Transfer created |  * Idempotency-Replayed -  <br>  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
