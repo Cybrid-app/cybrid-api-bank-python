@@ -60,6 +60,7 @@ from cybrid_api_bank.model.deposit_bank_account_state import DepositBankAccountS
 from cybrid_api_bank.model.effective_rate import EffectiveRate
 from cybrid_api_bank.model.error_response import ErrorResponse
 from cybrid_api_bank.model.error_response_details import ErrorResponseDetails
+from cybrid_api_bank.model.error_response_details_field_errors_inner import ErrorResponseDetailsFieldErrorsInner
 from cybrid_api_bank.model.execution import Execution
 from cybrid_api_bank.model.execution_list import ExecutionList
 from cybrid_api_bank.model.execution_travel_rule_info import ExecutionTravelRuleInfo
