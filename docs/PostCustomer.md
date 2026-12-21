@@ -6,6 +6,7 @@ Request body for customer creation.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | The type of customer. | 
+**bank_guid** | **str, none_type** | The unique identifier for the bank. Required for organization tokens; ignored for bank tokens. | [optional] 
 **address** | [**PostCustomerAddress**](PostCustomerAddress.md) |  | [optional] 
 **phone_number** | **str, none_type** | The customer&#39;s phone number. | [optional] 
 **email_address** | **str, none_type** | The customer&#39;s email address. | [optional] 

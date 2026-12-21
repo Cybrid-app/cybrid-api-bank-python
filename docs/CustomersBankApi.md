@@ -58,6 +58,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     api_instance = customers_bank_api.CustomersBankApi(api_client)
     post_customer = PostCustomer(
         type="business",
+        bank_guid="bank_guid_example",
         address=PostCustomerAddress(
             street="street_example",
             street2="street2_example",
