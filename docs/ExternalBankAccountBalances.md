@@ -1,6 +1,6 @@
 # ExternalBankAccountBalances
 
-Balance information for the account.
+Balance information for the account. Not returned (null) for accounts linked through Plaid (account_kind `plaid`).
 
 ## Properties
 Name | Type | Description | Notes
