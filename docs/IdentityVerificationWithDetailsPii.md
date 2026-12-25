@@ -1,6 +1,6 @@
 # IdentityVerificationWithDetailsPii
 
-The personally identifiable information associated with the identity verification. Not returned (null) for account ownership verifications of accounts linked through Plaid (account_kind `plaid`).
+The personally identifiable information associated with the identity verification. Not returned (null) for account ownership verifications of accounts linked through Plaid (account_kind `plaid` or `plaid_processor_token`).
 
 ## Properties
 Name | Type | Description | Notes
