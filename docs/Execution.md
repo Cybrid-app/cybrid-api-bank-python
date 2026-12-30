@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **stages** | [**[Stage]**](Stage.md) | The stages of the execution. | 
 **fees** | [**[FeeAssociation]**](FeeAssociation.md) | The fees associated with the execution. | 
 **travel_rule_info** | [**ExecutionTravelRuleInfo**](ExecutionTravelRuleInfo.md) |  | 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **bank_guid** | **str, none_type** | The unique identifier for the bank. | [optional] 
 **customer_guid** | **str, none_type** | The unique identifier for the customer. | [optional] 
 **failure_code** | **str, none_type** | The failure code for failed executions. Failures without a documented code are reported as internal_error. | [optional] 

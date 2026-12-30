@@ -61,6 +61,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         expected_behaviours=[
             "passed_immediately",
         ],
+        external_id="external_id_example",
         method="watchlists",
         counterparty_guid="counterparty_guid_example",
         country_code="country_code_example",
@@ -331,6 +332,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     page = ListRequestPage(0) # int | The page index to retrieve. (optional)
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     guid = "guid_example" # str | Comma separated guids to list identity verifications for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list identity verifications for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list identity verifications for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list identity verifications for. (optional)
     counterparty_guid = "counterparty_guid_example" # str | Comma separated counterparty_guids to list identity verifications for. (optional)
@@ -343,7 +345,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # List Identity Verifications
-        api_response = api_instance.list_identity_verifications(page=page, per_page=per_page, guid=guid, bank_guid=bank_guid, customer_guid=customer_guid, counterparty_guid=counterparty_guid, external_bank_account_guid=external_bank_account_guid, state=state, type=type, method=method)
+        api_response = api_instance.list_identity_verifications(page=page, per_page=per_page, guid=guid, external_id=external_id, bank_guid=bank_guid, customer_guid=customer_guid, counterparty_guid=counterparty_guid, external_bank_account_guid=external_bank_account_guid, state=state, type=type, method=method)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling IdentityVerificationsBankApi->list_identity_verifications: %s\n" % e)
@@ -357,6 +359,7 @@ Name | Type | Description  | Notes
  **page** | **int**| The page index to retrieve. | [optional]
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **guid** | **str**| Comma separated guids to list identity verifications for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list identity verifications for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list identity verifications for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list identity verifications for. | [optional]
  **counterparty_guid** | **str**| Comma separated counterparty_guids to list identity verifications for. | [optional]

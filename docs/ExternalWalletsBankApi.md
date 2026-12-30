@@ -68,6 +68,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         expected_behaviours=[
             "force_review",
         ],
+        external_id="external_id_example",
     ) # PostExternalWallet | 
     idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
@@ -350,6 +351,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     owner = "owner_example" # str | The owner of the entity. (optional)
     guid = "guid_example" # str | Comma separated external_wallet_guids to list external_wallets for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list external wallets for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list external_wallets for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list external_wallets for. (optional)
     counterparty_guid = "counterparty_guid_example" # str | Comma separated counterparty_guids to list external_wallets for. (optional)
@@ -361,7 +363,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Get external wallets list
-        api_response = api_instance.list_external_wallets(page=page, per_page=per_page, owner=owner, guid=guid, bank_guid=bank_guid, customer_guid=customer_guid, counterparty_guid=counterparty_guid, holder_guid=holder_guid, asset=asset, state=state)
+        api_response = api_instance.list_external_wallets(page=page, per_page=per_page, owner=owner, guid=guid, external_id=external_id, bank_guid=bank_guid, customer_guid=customer_guid, counterparty_guid=counterparty_guid, holder_guid=holder_guid, asset=asset, state=state)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling ExternalWalletsBankApi->list_external_wallets: %s\n" % e)
@@ -376,6 +378,7 @@ Name | Type | Description  | Notes
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **owner** | **str**| The owner of the entity. | [optional]
  **guid** | **str**| Comma separated external_wallet_guids to list external_wallets for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list external wallets for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list external_wallets for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list external_wallets for. | [optional]
  **counterparty_guid** | **str**| Comma separated counterparty_guids to list external_wallets for. | [optional]

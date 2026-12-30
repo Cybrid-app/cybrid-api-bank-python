@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | The account type; one of trading, fee, fiat, gas, reserve, invoice_operations, or storage. | [optional] 
 **guid** | **str** | Auto-generated unique identifier for the account. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **created_at** | **datetime** | ISO8601 datetime the record was created at. | [optional] 
 **updated_at** | **datetime** | ISO8601 datetime the record was last updated at. | [optional] 
 **asset** | **str** | The asset code. | [optional] 

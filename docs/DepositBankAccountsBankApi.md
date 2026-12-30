@@ -66,6 +66,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         labels=[
             "labels_example",
         ],
+        external_id="external_id_example",
     ) # PostDepositBankAccount | 
     idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
@@ -347,6 +348,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     page = ListRequestPage(0) # int | The page index to retrieve. (optional)
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     guid = "guid_example" # str | Comma separated guids to list deposit bank accounts for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list deposit bank accounts for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list deposit bank accounts for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list deposit bank accounts for. (optional)
     label = "label_example" # str | Comma separated labels to list deposit bank accounts for. (optional)
@@ -359,7 +361,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # List Deposit Bank Accounts
-        api_response = api_instance.list_deposit_bank_accounts(page=page, per_page=per_page, guid=guid, bank_guid=bank_guid, customer_guid=customer_guid, label=label, unique_memo_id=unique_memo_id, type=type, state=state, parent_deposit_bank_account_guid=parent_deposit_bank_account_guid)
+        api_response = api_instance.list_deposit_bank_accounts(page=page, per_page=per_page, guid=guid, external_id=external_id, bank_guid=bank_guid, customer_guid=customer_guid, label=label, unique_memo_id=unique_memo_id, type=type, state=state, parent_deposit_bank_account_guid=parent_deposit_bank_account_guid)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling DepositBankAccountsBankApi->list_deposit_bank_accounts: %s\n" % e)
@@ -373,6 +375,7 @@ Name | Type | Description  | Notes
  **page** | **int**| The page index to retrieve. | [optional]
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **guid** | **str**| Comma separated guids to list deposit bank accounts for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list deposit bank accounts for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list deposit bank accounts for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list deposit bank accounts for. | [optional]
  **label** | **str**| Comma separated labels to list deposit bank accounts for. | [optional]

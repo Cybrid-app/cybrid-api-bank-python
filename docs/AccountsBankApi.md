@@ -64,6 +64,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         labels=[
             "labels_example",
         ],
+        external_id="external_id_example",
     ) # PostAccount | 
     idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
@@ -269,6 +270,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     owner = "owner_example" # str | The owner of the entity. (optional)
     guid = "guid_example" # str | Comma separated account_guids to list accounts for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list accounts for. (optional)
     type = "type_example" # str | Comma separated account_types to list accounts for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list accounts for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list accounts for. (optional)
@@ -279,7 +281,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # List Accounts
-        api_response = api_instance.list_accounts(page=page, per_page=per_page, owner=owner, guid=guid, type=type, bank_guid=bank_guid, customer_guid=customer_guid, label=label, include_balances=include_balances)
+        api_response = api_instance.list_accounts(page=page, per_page=per_page, owner=owner, guid=guid, external_id=external_id, type=type, bank_guid=bank_guid, customer_guid=customer_guid, label=label, include_balances=include_balances)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling AccountsBankApi->list_accounts: %s\n" % e)
@@ -294,6 +296,7 @@ Name | Type | Description  | Notes
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **owner** | **str**| The owner of the entity. | [optional]
  **guid** | **str**| Comma separated account_guids to list accounts for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list accounts for. | [optional]
  **type** | **str**| Comma separated account_types to list accounts for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list accounts for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list accounts for. | [optional]

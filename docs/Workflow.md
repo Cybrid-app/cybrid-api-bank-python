@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the workflow. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **bank_guid** | **str, none_type** | The associated banks&#39;s identifier. | [optional] 
 **customer_guid** | **str, none_type** | The associated customer&#39;s identifier. | [optional] 
 **type** | **str** | The type of workflow; one of plaid. | [optional] 

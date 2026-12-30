@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the customer. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **bank_guid** | **str** | Auto-generated unique identifier for the customer&#39;s bank. | [optional] 
 **type** | **str** | The customer type; one of business or individual. | [optional] 
 **created_at** | **datetime** | ISO8601 datetime the record was created at. | [optional] 

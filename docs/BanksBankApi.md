@@ -83,6 +83,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         cors_allowed_origins=[
             "cors_allowed_origins_example",
         ],
+        external_id="external_id_example",
     ) # PostBank | 
     idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
@@ -276,12 +277,13 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     type = "type_example" # str | Comma separated types to list banks for. (optional)
     guid = "guid_example" # str | Comma separated bank_guids to list banks for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list banks for. (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Get banks list
-        api_response = api_instance.list_banks(page=page, per_page=per_page, type=type, guid=guid)
+        api_response = api_instance.list_banks(page=page, per_page=per_page, type=type, guid=guid, external_id=external_id)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling BanksBankApi->list_banks: %s\n" % e)
@@ -296,6 +298,7 @@ Name | Type | Description  | Notes
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **type** | **str**| Comma separated types to list banks for. | [optional]
  **guid** | **str**| Comma separated bank_guids to list banks for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list banks for. | [optional]
 
 ### Return type
 

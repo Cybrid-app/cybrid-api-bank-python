@@ -68,6 +68,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         plaid_institution_id="plaid_institution_id_example",
         plaid_account_mask="plaid_account_mask_example",
         plaid_account_name="plaid_account_name_example",
+        external_id="external_id_example",
         expected_behaviours=[
             "passed_immediately",
         ],
@@ -397,6 +398,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     page = ListRequestPage(0) # int | The page index to retrieve. (optional)
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     guid = "guid_example" # str | Comma separated external_bank_account_guids to list external_bank_accounts for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list external bank accounts for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list external_bank_accounts for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list external_bank_accounts for. (optional)
     counterparty_guid = "counterparty_guid_example" # str | Comma separated counterparty_guids to list external_bank_accounts for. (optional)
@@ -408,7 +410,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Get external bank accounts list
-        api_response = api_instance.list_external_bank_accounts(page=page, per_page=per_page, guid=guid, bank_guid=bank_guid, customer_guid=customer_guid, counterparty_guid=counterparty_guid, holder_guid=holder_guid, asset=asset, state=state)
+        api_response = api_instance.list_external_bank_accounts(page=page, per_page=per_page, guid=guid, external_id=external_id, bank_guid=bank_guid, customer_guid=customer_guid, counterparty_guid=counterparty_guid, holder_guid=holder_guid, asset=asset, state=state)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling ExternalBankAccountsBankApi->list_external_bank_accounts: %s\n" % e)
@@ -422,6 +424,7 @@ Name | Type | Description  | Notes
  **page** | **int**| The page index to retrieve. | [optional]
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **guid** | **str**| Comma separated external_bank_account_guids to list external_bank_accounts for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list external bank accounts for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list external_bank_accounts for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list external_bank_accounts for. | [optional]
  **counterparty_guid** | **str**| Comma separated counterparty_guids to list external_bank_accounts for. | [optional]

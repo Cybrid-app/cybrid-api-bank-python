@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the wallet. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **name** | **str** | The name of the wallet. | [optional] 
 **asset** | **str** | The asset code. | [optional] 
 **environment** | **str** | The environment that the wallet is configured for; one of sandbox or production. | [optional] 

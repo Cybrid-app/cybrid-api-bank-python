@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the identity verification. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **type** | **str** | The identity verification type; one of kyc, bank_account, or counterparty. | [optional] 
 **method** | **str** | The identity verification method; one of attested, document_submission, enhanced_due_diligence, id_and_selfie, tax_id_and_selfie, business_registration, attested_id_and_selfie, attested_business_registration, attested_business_associate, attested_id_and_database, attested_database, database, watchlists, tax_certification, attested_ownership, or account_ownership. | [optional] 
 **created_at** | **datetime** | ISO8601 datetime the record was created at. | [optional] 

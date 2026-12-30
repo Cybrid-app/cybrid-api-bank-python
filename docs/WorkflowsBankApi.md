@@ -57,6 +57,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     api_instance = workflows_bank_api.WorkflowsBankApi(api_client)
     post_workflow = PostWorkflow(
         type="plaid",
+        external_id="external_id_example",
         kind="link_token_create",
         customer_guid="customer_guid_example",
         external_bank_account_guid="external_bank_account_guid_example",
@@ -256,6 +257,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     page = ListRequestPage(0) # int | The page index to retrieve. (optional)
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     guid = "guid_example" # str | Comma separated workflow_guids to list workflows for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list workflows for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list workflows for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list workflows for. (optional)
 
@@ -263,7 +265,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Get workflows list
-        api_response = api_instance.list_workflows(page=page, per_page=per_page, guid=guid, bank_guid=bank_guid, customer_guid=customer_guid)
+        api_response = api_instance.list_workflows(page=page, per_page=per_page, guid=guid, external_id=external_id, bank_guid=bank_guid, customer_guid=customer_guid)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling WorkflowsBankApi->list_workflows: %s\n" % e)
@@ -277,6 +279,7 @@ Name | Type | Description  | Notes
  **page** | **int**| The page index to retrieve. | [optional]
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **guid** | **str**| Comma separated workflow_guids to list workflows for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list workflows for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list workflows for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list workflows for. | [optional]
 

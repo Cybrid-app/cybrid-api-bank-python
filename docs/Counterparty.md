@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the counterparty. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **type** | **str** | The counterparty type; one of business or individual. | [optional] 
 **bank_guid** | **str** | Auto-generated unique identifier for the counterparty&#39;s bank. | [optional] 
 **customer_guid** | **str, none_type** | Auto-generated unique identifier for the counterparty&#39;s customer. | [optional] 

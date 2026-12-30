@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create Execution
 
-Creates an execution.  ## Create a plan execution  | State | Description | |-------|-------------| | storing | The Platform is storing the execution details in our private store | | executing | The Platform is executing the plan | | completed | The Platform has successfully completed the plan execution | | failed | The Platform was not able to successfully complete the plan execution |  ## Remittance failure codes  | Code | Description | |------|-------------| | compliance_rejection | The payout was rejected due to a compliance or sanctions screening hit | | invalid_destination | The payout was rejected because the beneficiary details are invalid or not accepted by the payout partner | | party_name_invalid | The payout was rejected due to invalid sender or beneficiary name fields | | cancelled | The payout was cancelled | | reversed | The payout was reversed | | external_vendor_error | The payout failed due to vendor-side limits, transient unavailability, or duplicate detection | | market_volatility | The payout failed due to market volatility preventing quote execution | | no_quote | The payout failed because no valid payout quote was available | | internal_server_error | The payout failed due to an internal platform error | | invalid_quote_amount | The payout failed due to an invalid quote amount | | not_filled | The payout could not be filled |  Required scope: **executions:execute**
+Creates an execution.  After a `409` with `external_id_already_exists`, list executions by `external_id` and check that the customer, accounts, amount, asset and counterparty of the execution's plan match the payment you meant to make before treating it as done. An empty list or a mismatch is a conflict, not a success.  ## Create a plan execution  | State | Description | |-------|-------------| | storing | The Platform is storing the execution details in our private store | | executing | The Platform is executing the plan | | completed | The Platform has successfully completed the plan execution | | failed | The Platform was not able to successfully complete the plan execution |  ## Remittance failure codes  | Code | Description | |------|-------------| | compliance_rejection | The payout was rejected due to a compliance or sanctions screening hit | | invalid_destination | The payout was rejected because the beneficiary details are invalid or not accepted by the payout partner | | party_name_invalid | The payout was rejected due to invalid sender or beneficiary name fields | | cancelled | The payout was cancelled | | reversed | The payout was reversed | | external_vendor_error | The payout failed due to vendor-side limits, transient unavailability, or duplicate detection | | market_volatility | The payout failed due to market volatility preventing quote execution | | no_quote | The payout failed because no valid payout quote was available | | internal_server_error | The payout failed due to an internal platform error | | invalid_quote_amount | The payout failed due to an invalid quote amount | | not_filled | The payout could not be filled |  Required scope: **executions:execute**
 
 ### Example
 
@@ -58,6 +58,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     post_execution = PostExecution(
         plan_guid="plan_guid_example",
         sardine_session_guid="sardine_session_guid_example",
+        external_id="external_id_example",
     ) # PostExecution | 
     idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
@@ -251,6 +252,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     guid = "guid_example" # str | Comma separated execution_guids to list executions for. (optional)
     plan_guid = "plan_guid_example" # str | Comma separated plan_guids to list executions for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list executions for. (optional)
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list executions for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list executions for. (optional)
     type = "type_example" # str | Comma separated types to list executions for. (optional)
@@ -266,7 +268,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Get executions list
-        api_response = api_instance.list_executions(page=page, per_page=per_page, guid=guid, plan_guid=plan_guid, bank_guid=bank_guid, customer_guid=customer_guid, type=type, state=state, source_account_guid=source_account_guid, destination_account_guid=destination_account_guid, created_at_gte=created_at_gte, created_at_lt=created_at_lt, updated_at_gte=updated_at_gte, updated_at_lt=updated_at_lt)
+        api_response = api_instance.list_executions(page=page, per_page=per_page, guid=guid, plan_guid=plan_guid, external_id=external_id, bank_guid=bank_guid, customer_guid=customer_guid, type=type, state=state, source_account_guid=source_account_guid, destination_account_guid=destination_account_guid, created_at_gte=created_at_gte, created_at_lt=created_at_lt, updated_at_gte=updated_at_gte, updated_at_lt=updated_at_lt)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling ExecutionsBankApi->list_executions: %s\n" % e)
@@ -281,6 +283,7 @@ Name | Type | Description  | Notes
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **guid** | **str**| Comma separated execution_guids to list executions for. | [optional]
  **plan_guid** | **str**| Comma separated plan_guids to list executions for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list executions for. | [optional]
  **bank_guid** | **str**| Comma separated bank_guids to list executions for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list executions for. | [optional]
  **type** | **str**| Comma separated types to list executions for. | [optional]

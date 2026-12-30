@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **type** | **str** | The bank type; one of sandbox or production. | 
 **features** | **[str]** | The bank&#39;s enabled features. | 
 **created_at** | **datetime** | ISO8601 datetime the record was created at. | 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **supported_trading_symbols** | **[str]** | The bank&#39;s list of supported trading symbols. | [optional] 
 **supported_payout_symbols** | [**[BankSupportedPayoutSymbolsInner]**](BankSupportedPayoutSymbolsInner.md) | The bank&#39;s list of supported payout symbols. | [optional] 
 **supported_fiat_account_assets** | **[str]** | The bank&#39;s list of supported fiat symbols. | [optional] 

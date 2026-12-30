@@ -92,6 +92,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
         labels=[
             "labels_example",
         ],
+        external_id="external_id_example",
     ) # PostCounterparty | 
     idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
@@ -299,6 +300,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     bank_guid = "bank_guid_example" # str | Comma separated bank_guids to list counterparties for. (optional)
     customer_guid = "customer_guid_example" # str | Comma separated customer_guids to list counterparties for. (optional)
     guid = "guid_example" # str | Comma separated counterparty_guids to list counterparties for. (optional)
+    external_id = "external_id_example" # str | Comma separated external_ids to list counterparties for. (optional)
     label = "label_example" # str | Comma separated labels to list counterparties for. (optional)
     include_pii = True # bool | Include PII in the response (requires **counterparties:pii:read** scope). (optional)
 
@@ -306,7 +308,7 @@ with cybrid_api_bank.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Get counterparties list
-        api_response = api_instance.list_counterparties(page=page, per_page=per_page, type=type, bank_guid=bank_guid, customer_guid=customer_guid, guid=guid, label=label, include_pii=include_pii)
+        api_response = api_instance.list_counterparties(page=page, per_page=per_page, type=type, bank_guid=bank_guid, customer_guid=customer_guid, guid=guid, external_id=external_id, label=label, include_pii=include_pii)
         pprint(api_response)
     except cybrid_api_bank.ApiException as e:
         print("Exception when calling CounterpartiesBankApi->list_counterparties: %s\n" % e)
@@ -323,6 +325,7 @@ Name | Type | Description  | Notes
  **bank_guid** | **str**| Comma separated bank_guids to list counterparties for. | [optional]
  **customer_guid** | **str**| Comma separated customer_guids to list counterparties for. | [optional]
  **guid** | **str**| Comma separated counterparty_guids to list counterparties for. | [optional]
+ **external_id** | **str**| Comma separated external_ids to list counterparties for. | [optional]
  **label** | **str**| Comma separated labels to list counterparties for. | [optional]
  **include_pii** | **bool**| Include PII in the response (requires **counterparties:pii:read** scope). | [optional]
 

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the transfer. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **transfer_type** | **str** | The type of transfer; one of funding, book, crypto, instant_funding, funding_return, crypto_return, loss_recovery, inter_account, lightning, instant_funding_return, loss_coverage, or loss_reclaim. | [optional] 
 **bank_guid** | **str, none_type** | The associated bank&#39;s identifier. | [optional] 
 **customer_guid** | **str, none_type** | The associated customer&#39;s identifier. | [optional] 

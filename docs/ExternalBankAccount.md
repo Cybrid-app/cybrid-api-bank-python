@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **guid** | **str** | Auto-generated unique identifier for the account. | [optional] 
+**external_id** | **str, none_type** | Your identifier for the record, set on create; null when none was set. | [optional] 
 **name** | **str** | The name of the account. | [optional] 
 **asset** | **str** | The asset code. | [optional] 
 **account_kind** | **str** | The type of account; one of plaid, plaid_processor_token, or raw_routing_details. | [optional] 
