@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **address** | **str** | The blockchain wallet address for the wallet. | 
 **customer_guid** | **str, none_type** | The customer identifier. | [optional] 
 **counterparty_guid** | **str, none_type** | The counterparty identifier. | [optional] 
+**external_wallet_group_guid** | **str, none_type** | The external wallet group identifier. Links the wallet to a completed group of the same customer. Not allowed with a tag or counterparty. A create that names a group returns 501 while external wallet groups are not enabled for the bank. | [optional] 
 **tag** | **str, none_type** | The blockchain tag to use when transferring crypto to the wallet. | [optional] 
 **expected_behaviours** | **[str], none_type** | The optional expected behaviour to simulate. Only applicable wallets under sandbox banks. | [optional] 
 **any string name** | **bool, date, datetime, dict, float, int, list, str, none_type** | any string name can be used but the value must be the correct type | [optional]
